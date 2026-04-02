@@ -1,0 +1,3 @@
+## 2024-05-24 - Recharts Re-renders & Visual Jitter
+**Learning:** Recharts charts used within components that rely on an active AI stream (like `useCompletion`) will unnecessarily re-render on every token chunk, causing noticeable visual jitter. Additionally, any unmemoized random data generation functions tied to the chart will produce erratic jumps since they are recalculated rapidly.
+**Action:** Always wrap charting components with `React.memo` and memoize data inputs (e.g., using `useMemo` for generated mock/state data) to prevent expensive redraws triggered by parent component updates, especially in streaming or fast-updating contexts.
