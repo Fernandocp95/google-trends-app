@@ -1,0 +1,3 @@
+## 2025-04-14 - AI Streaming hooks cause rapid re-renders
+**Learning:** `useCompletion` from `ai/react` streams content which leads to rapid state updates and thus rapid React component re-renders. If child components like charts regenerate random/mock data inside their component body, they will wiggle/jitter visually with each stream chunk.
+**Action:** Always wrap child components containing visual charts/graphs with `React.memo` and use `useMemo` for expensive computations or random data generations to prevent wiggling and improve performance during frequent state updates. Additionally, move static constant arrays (like `trends`) outside component bodies so they aren't recreated every render cycle.
