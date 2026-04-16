@@ -1,0 +1,3 @@
+## 2024-04-16 - TrendChart Rendering Optimization
+**Learning:** React components containing random data generation or expensive inline operations are particularly vulnerable to parent component re-renders. In this codebase, the `TrendingTopics` parent component frequently re-renders when streaming AI text via `useCompletion()`. If `TrendChart`'s data generation isn't memoized, it causes a visually jarring "wiggling" effect with every chunk of text received during the stream.
+**Action:** Use `useMemo` for inline data generation and `memo` to wrap child components that rely heavily on complex UI updates (like Recharts) when their props rarely change, especially inside streaming boundaries.
