@@ -1,0 +1,4 @@
+
+## 2024-05-18 - TrendChart Re-renders and Wiggling During Streaming Updates
+**Learning:** In React, when a parent component (like `TrendingTopics`) re-renders rapidly due to streamed text updates (e.g., via `useCompletion`), any unmemoized child components (like `TrendChart`) will also re-render. If the child component generates random data on every render (e.g., calling `generateMockData` without `useMemo`), it will cause a visual "wiggling" effect as the data changes on every keystroke of the stream. Furthermore, static data arrays defined inside the component will be recreated on every render.
+**Action:** Wrap the child component (`TrendChart`) in `React.memo` to prevent it from re-rendering when props don't change. Memoize the random data generation using `useMemo` so the chart data remains stable across renders. Move static data arrays (like `trends`) outside the component body so they aren't recreated on every render.
