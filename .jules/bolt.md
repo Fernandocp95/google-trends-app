@@ -1,0 +1,3 @@
+## 2025-04-23 - AI Streaming UI Responds Poorly to Unmemoized Expensive Components
+**Learning:** React components that use the `ai` module (like `useCompletion` in `trending-topics.tsx`) trigger very rapid, frequent re-renders during text generation streaming. If expensive child components like Recharts charts (or those that generate random mock data on each render) aren't properly memoized, it completely blocks the main thread or creates jarring UI glitches (e.g., constant random data wiggling).
+**Action:** Always wrap heavy data visualizations and random-data-generation with `React.memo` and `useMemo` specifically when they live inside or next to a component that subscribes to AI streaming output.
