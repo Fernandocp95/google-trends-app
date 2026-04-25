@@ -1,0 +1,3 @@
+## 2025-04-25 - Prevent Rapid Re-renders During AI Streaming
+**Learning:** In Next.js applications using `ai/react` (specifically `useCompletion`), the component subscribing to the stream re-renders incredibly fast. If this parent component contains expensive children like Recharts visualizations that use random mock data generation on render, it causes severe performance bottlenecks and UI glitching ("wiggling").
+**Action:** Always wrap expensive child components of AI streaming consumers in `React.memo`, and critically, ensure all their props (like generated data arrays) are stabilized using `useMemo`. This prevents the continuous re-rendering of the entire component tree during the streaming process.
