@@ -1,0 +1,3 @@
+## 2024-05-01 - Component re-rendering issues with ai streaming response
+**Learning:** In Next.js apps using the 'ai/react' SDK, components subscribing to AI streaming output (like `useCompletion`) trigger rapid re-renders. If these components contain expensive child components (like Recharts visualizations), it can cause UI glitches and performance bottlenecks.
+**Action:** Use `React.memo()` to wrap expensive child components to prevent unnecessary re-renders when the parent streams an AI response. Additionally, use `useMemo()` to memoize data generation or expensive computations within those child components to ensure stable references and avoid recalculations on every render.
