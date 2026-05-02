@@ -1,0 +1,3 @@
+## 2024-05-01 - React Component Re-renders during AI Stream
+**Learning:** Components subscribing to AI streaming output (like `useCompletion` from `ai/react`) trigger rapid re-renders. When child components contain expensive operations or random data generation (like `TrendChart` generating mock data on every render), it causes severe UI glitches (e.g., charts wiggling continuously) and performance bottlenecks.
+**Action:** Always extract static mock data outside component functions. Memoize expensive child components with `React.memo()` and wrap data generation or expensive computations with `useMemo()` to prevent unnecessary recalculations during rapid state updates from streaming APIs.
