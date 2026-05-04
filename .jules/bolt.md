@@ -1,0 +1,3 @@
+## 2024-05-04 - AI Streaming Re-renders and Expensive Children
+**Learning:** Components subscribing to AI streaming output (like `useCompletion` from `ai/react`) trigger rapid, continuous re-renders as new text chunks stream in. If expensive child components (like Recharts visualizations) or functions with random generation (like `Math.random()`) are within the same render tree without memoization, it causes significant performance bottlenecks and visual glitches ("wiggling" charts).
+**Action:** Always extract expensive components and random data generation into memoized structures (`React.memo` for components, `useMemo` for data) when they are siblings or children of components handling real-time streaming data.
