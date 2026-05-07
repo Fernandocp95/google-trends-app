@@ -1,0 +1,3 @@
+## 2025-05-07 - [Optimize React Components Rendering During AI Streaming]
+ **Learning:** [In this codebase, components subscribing to AI streaming output (like useCompletion) trigger rapid re-renders. Expensive child components, such as Recharts visualizations, re-render unnecessarily leading to UI glitches and performance bottlenecks.]
+ **Action:** [Use React.memo for components passing unchanged props and useMemo to memoize expensive computations like data array generation to avoid recalculating and triggering child re-renders on every streaming chunk update.]
