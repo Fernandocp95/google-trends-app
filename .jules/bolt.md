@@ -1,0 +1,3 @@
+## 2026-05-11 - [Optimize Recharts components during AI Streaming]
+**Learning:** Components subscribing to AI streaming output (like `useCompletion` in `ai/react`) trigger rapid, sequential re-renders as new text chunks arrive. When expensive child components like Recharts visualizations or randomized data generators are in the same render tree without memoization, this causes severe performance bottlenecks and jarring UI glitches (e.g. charts constantly regenerating and "wiggling").
+**Action:** Always wrap expensive child components in `React.memo` and strictly memoize their derived props (like `useMemo` for data generation) when they are siblings or children of components handling real-time streaming state.
