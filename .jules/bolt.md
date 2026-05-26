@@ -1,0 +1,3 @@
+## 2024-05-26 - Isolate AI streaming hooks to prevent parent component re-renders
+**Learning:** Components subscribing to rapid state updates like AI streaming output (`useCompletion`) trigger fast re-renders. If placed high in the component tree (like `TrendingTopics`), they cause a severe performance bottleneck by re-rendering many children components (like maps of `Card` and `TrendChart`).
+**Action:** Extract the streaming hook and its associated UI into a completely isolated sub-component (e.g., `GenerateArticleDialog`). This physically prevents the parent and sibling components from re-rendering on every streamed chunk.
