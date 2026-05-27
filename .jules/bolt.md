@@ -1,0 +1,3 @@
+## 2024-05-27 - [Isolated useCompletion hook in Next.js/ai SDK to prevent heavy re-renders]
+ **Learning:** [When using the Vercel ai SDK's `useCompletion` hook, the `completion` state updates extremely rapidly as text streams in. If placed high in the component tree (like inside a list or a parent view), it causes the entire tree (including complex children like Recharts) to re-render on every chunk.]
+ **Action:** [Extract the `useCompletion` hook and its directly associated loading/text UI into its own isolated child component. Mount this component only when generation begins. This pattern contains the re-renders purely to the text display area.]
