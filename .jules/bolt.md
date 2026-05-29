@@ -1,0 +1,3 @@
+## 2025-05-29 - Prevent Re-renders during AI stream
+ **Learning:** In this codebase, components subscribing to AI streaming output (like `useCompletion`) trigger rapid re-renders.
+ **Action:** To optimize, extract the streaming hook and its associated UI into a completely isolated sub-component. This physically prevents the parent and sibling components from re-rendering on every streamed chunk, which is a more robust solution than relying solely on `React.memo`.
